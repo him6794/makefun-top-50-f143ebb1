@@ -17,7 +17,10 @@ def count_words(data):
     """Count maximal ASCII-letter runs in *data*, case-insensitively."""
     counts = {}
     for tok in data.translate(_TABLE).split():
-        counts[tok] = counts.get(tok, 0) + 1
+        try:
+            counts[tok] += 1
+        except KeyError:
+            counts[tok] = 1
     return counts
 
 
