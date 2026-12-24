@@ -15,19 +15,12 @@ _TABLE = bytes.maketrans(
 
 def count_words(data):
     """Count maximal ASCII-letter runs in *data*, case-insensitively."""
-    counts = {}
-    for tok in data.translate(_TABLE).split():
-        try:
-            counts[tok] += 1
-        except KeyError:
-            counts[tok] = 1
-    return counts
+    return Counter(data.translate(_TABLE).split())
 
 
 def top_words(counts, limit=50):
     """The *limit* most frequent words: count desc, then word asc."""
-    return heapq.nsmallest(limit, counts.items(),
-                           key=lambda kv: (-kv[1], kv[0]))
+    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
 
 
 def output_name(name):
