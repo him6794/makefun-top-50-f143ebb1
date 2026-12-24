@@ -15,7 +15,10 @@ _TABLE = bytes.maketrans(
 
 def count_words(data):
     """Count maximal ASCII-letter runs in *data*, case-insensitively."""
-    return Counter(data.translate(_TABLE).split())
+    counts = {}
+    for tok in data.translate(_TABLE).split():
+        counts[tok] = counts.get(tok, 0) + 1
+    return counts
 
 
 def top_words(counts, limit=50):
